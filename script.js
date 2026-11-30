@@ -51,7 +51,7 @@ $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('c
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 
 /* wishes */
-const wishes=[['Happy birthday to the best dad in the world. Everything I know about courage, I learned by watching you.','Your daughter','#ffd3c2'],['Thank you for every sacrifice you made so we could dream bigger. Enjoy your day, you have earned it.','Your son','#f6b93b'],['Another year by your side, and I would choose you all over again. Happy birthday, my love.','Your wife','#ff9f80'],['Happy birthday from all of us! You are the heart of our family, and we are so grateful to have you. We love you more than words can say.','Your whole family','#fff1c9']];
+const wishes=[['Happy birthday to the best dad in the world. Everything I know about courage, I learned by watching you.','Your daughters','#ffd3c2'],['Thank you for every sacrifice you made so we could dream bigger. Enjoy your day, you have earned it.','Your sons','#f6b93b'],['Another year by your side, and I would choose you all over again. Happy birthday, my love.','Your wife','#ff9f80'],['Happy birthday from all of us! You are the heart of our family, and we are so grateful to have you. We love you more than words can say.','Your whole family','#fff1c9']];
 $('#wishGrid').innerHTML=wishes.map(([p,n,c])=>`<blockquote class="wish" style="--c:${c};margin:0"><p>${p}</p><span>${n}</span></blockquote>`).join('');
 
 /* cake */
@@ -66,7 +66,7 @@ $('#candles').innerHTML=xs.map((x,i)=>`<g class="candle" data-i="${i}" tabindex=
 const cs=[...document.querySelectorAll('.candle')],msg=$('#msg');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const confetti=()=>{if(reduced)return;const band=$('#cake'),c=['#f6b93b','#ff7a59','#fff4e4','#ffd3c2','#2f8fa8'];for(let i=0;i<90;i++){const d=document.createElement('span');d.className='conf';d.style.left=(Math.random()*100)+'%';d.style.background=c[i%c.length];d.style.animationDuration=(2.2+Math.random()*2)+'s';d.style.animationDelay=(Math.random()*.6)+'s';band.appendChild(d);setTimeout(()=>d.remove(),5000)}};
-const update=()=>{const lit=cs.filter(c=>!c.classList.contains('out')).length;if(lit===0){msg.textContent='Your wish is on its way. Happy birthday, Dad!';confetti()}else msg.textContent=lit===1?'Just 1 candle left. Big breath!':`${lit} candles are still burning.`};
+const update=()=>{const lit=cs.filter(c=>!c.classList.contains('out')).length;if(lit===0){msg.textContent='Your wish is on its way. Happy birthday, Dad!';confetti();birthday()}else msg.textContent=lit===1?'Just 1 candle left. Big breath!':`${lit} candles are still burning.`};
 cs.forEach(c=>{const blow=()=>{if(c.classList.contains('out'))return;c.classList.add('out');update()};c.addEventListener('click',blow);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow()}})});
 $('#blowAll').addEventListener('click',()=>{if(cs.every(c=>c.classList.contains('out')))return;cs.forEach(c=>c.classList.add('out'));update()});
 $('#relight').addEventListener('click',()=>{cs.forEach(c=>c.classList.remove('out'));update()});
@@ -126,4 +126,49 @@ tracks.forEach((t,n)=>{const a=new Audio();a.preload='metadata';a.addEventListen
 recit.addEventListener('timeupdate',upd);
 recit.addEventListener('play',()=>{fin=false});
 recit.addEventListener('ended',()=>{if(k===0){fin=true;const t=dur[0]+dur[1];fill.style.width='100%';if(t>0)ttime.textContent=fmt(t)+' / '+fmt(t)}});
+
+/* musique de fond (nasheed) : se coupe pendant la récitation et la mélodie d'anniversaire */
+const bgm=$('#bgm'),sbtn=$('#soundBtn'),VOL=.35;
+let musicOn=true,recitBusy=false,birthdayBusy=false,started=false,fadeT;
+bgm.volume=0;
+const fadeTo=(v,done)=>{clearInterval(fadeT);fadeT=setInterval(()=>{const d=v-bgm.volume;if(Math.abs(d)<.03){bgm.volume=v;clearInterval(fadeT);done&&done()}else bgm.volume=Math.min(1,Math.max(0,bgm.volume+Math.sign(d)*.05))},60)};
+const wantMusic=()=>musicOn&&!recitBusy&&!birthdayBusy;
+function syncMusic(){if(!started)return;if(wantMusic()){if(bgm.paused)bgm.play().then(()=>{wantMusic()?fadeTo(VOL):syncMusic()}).catch(()=>{});else fadeTo(VOL)}else if(!bgm.paused)fadeTo(0,()=>{if(!wantMusic())bgm.pause()})}
+bgm.addEventListener('loadedmetadata',()=>{sbtn.hidden=false});
+if(bgm.readyState>=1)sbtn.hidden=false;
+['click','touchend','keydown'].forEach(ev=>addEventListener(ev,()=>{if(started)return;started=true;syncMusic()}));
+sbtn.addEventListener('click',()=>{musicOn=!musicOn;started=true;sbtn.classList.toggle('off',!musicOn);sbtn.setAttribute('aria-pressed',musicOn);sbtn.setAttribute('aria-label',musicOn?'Turn the music off':'Turn the music on');syncMusic()});
+gift.addEventListener('click',()=>{recitBusy=true},true);
+recit.addEventListener('play',()=>{recitBusy=true;syncMusic()});
+recit.addEventListener('ended',()=>{if(k===0){recitBusy=false;setTimeout(syncMusic,1200)}});
+recit.addEventListener('error',()=>{recitBusy=false;syncMusic()});
+
+/* mélodie d'anniversaire (boîte à musique synthétisée) */
+let actx;
+function birthday(){
+if(birthdayBusy)return;
+try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){return}
+const F={G:392,A:440,B:493.88,C2:523.25,D2:587.33,E2:659.25,F2:698.46,G2:783.99};
+const m=[['G',.75],['G',.25],['A',1],['G',1],['C2',1],['B',2],['G',.75],['G',.25],['A',1],['G',1],['D2',1],['C2',2],['G',.75],['G',.25],['G2',1],['E2',1],['C2',1],['B',1],['A',1],['F2',.75],['F2',.25],['E2',1],['C2',1],['D2',1],['C2',3]];
+const beat=.55;let t=actx.currentTime+.4;const master=actx.createGain();master.gain.value=.28;master.connect(actx.destination);
+m.forEach(([n,b])=>{[[1,1],[2,.3],[3,.12]].forEach(([mul,g])=>{const o=actx.createOscillator(),e=actx.createGain();o.type='sine';o.frequency.value=F[n]*mul;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.01);e.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(e);e.connect(master);o.start(t);o.stop(t+1.5)});t+=b*beat});
+const total=(t-actx.currentTime)*1000+1500;
+birthdayBusy=true;syncMusic();
+setTimeout(()=>{birthdayBusy=false;syncMusic()},total+1000);
+}
+
+/* page d'introduction : le clic ouvre le site et lance la musique en même temps */
+const intro=$('#intro'),ibtn=$('#introBtn');
+for(let i=0;i<22;i++){const f=document.createElement('span');f.className='fly';f.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;bottom:-10px;--x:${(Math.random()*120-60).toFixed(0)}px;--t:${(7+Math.random()*8).toFixed(1)}s;animation-delay:${(-Math.random()*12).toFixed(1)}s`;intro.appendChild(f)}
+started=true;syncMusic(); /* tentative de lecture automatique dès l'ouverture : si le navigateur la refuse, le bouton lance la musique */
+let introReady=false;
+const enableIntro=()=>{if(introReady)return;introReady=true;ibtn.disabled=false;ibtn.textContent='Open the surprise'};
+if(bgm.readyState>=3)enableIntro();
+bgm.addEventListener('canplay',enableIntro);bgm.addEventListener('error',enableIntro);setTimeout(enableIntro,6000);
+ibtn.addEventListener('click',()=>{
+started=true;syncMusic();
+document.documentElement.classList.remove('intro-open');
+scrollTo({top:0,behavior:'instant'});
+intro.classList.add('leave');
+setTimeout(()=>{intro.hidden=true},1100)});
 }

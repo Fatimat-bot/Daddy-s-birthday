@@ -7,9 +7,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;600&family=Caveat:wght@600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("intro-open")</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<div class="intro" id="intro" role="dialog" aria-label="Welcome">
+<div class="intro-sun" aria-hidden="true"></div>
+<div class="intro-inner">
+<p class="intro-kicker">&#10022; A gift from your family &#10022;</p>
+<p class="intro-title">We have a surprise<br>for you, Dad</p>
+<p class="intro-sub">Your family has prepared something special, just for you.</p>
+<button class="btn intro-btn" id="introBtn" type="button" disabled>Preparing your surprise&hellip;</button>
+<p class="intro-note">Turn up your volume for the full experience.</p>
+</div>
+</div>
 
 <header class="hero" id="top">
 <svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -186,6 +198,8 @@
 Made with love by your family, November 2026.
 </footer>
 
+<audio id="bgm" src="audio/nasheed.mp3" loop preload="auto"></audio>
+<button class="sound" id="soundBtn" type="button" aria-pressed="true" aria-label="Turn the music off" hidden>&#9834;</button>
 <script src="script.js"></script>
 </body>
 </html>
