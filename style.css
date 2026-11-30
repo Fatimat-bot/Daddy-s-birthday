@@ -126,7 +126,7 @@ footer strong{font-family:"DM Serif Display",serif;font-weight:400;font-size:28p
 .card:hover svg{transform:scale(1.18) rotate(-6deg)}
 .wish{transition:transform .3s}
 .js .wish.rv.in:hover{transform:translateY(-6px) rotate(-.6deg)}
-.heart{display:block;font-size:44px;color:var(--coral);margin-bottom:6px;animation:beat 1.4s ease-in-out infinite;transform-origin:center}
+.heart{display:block;width:max-content;margin:0 auto 6px;font-size:44px;color:var(--coral);animation:beat 1.4s ease-in-out infinite;transform-origin:center}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
 .progress{position:fixed;top:0;left:0;width:100%;height:4px;z-index:50;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--coral),var(--gold))}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1!important;transform:none!important}.js .polaroid.rv{transform:rotate(var(--r,0deg))!important}.fly,.progress{display:none}}
@@ -228,7 +228,8 @@ footer strong{font-family:"DM Serif Display",serif;font-weight:400;font-size:28p
 @keyframes nudge{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(10px);opacity:1}}
 
 /* bouton musique */
-.sound{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:rgba(43,15,38,.88);color:var(--gold);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 0 18px rgba(246,185,59,.35);display:grid;place-items:center}
+.sound{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;touch-action:manipulation;-webkit-tap-highlight-color:transparent;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:rgba(43,15,38,.88);color:var(--gold);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 0 18px rgba(246,185,59,.35);display:grid;place-items:center}
+@supports (height:100svh){.sound{bottom:auto;top:calc(100svh - 64px - env(safe-area-inset-bottom,0px))}}
 .sound:hover{background:var(--gold);color:var(--bg)}
 .sound.off{opacity:.75}
 .sound.off::after{content:"";position:absolute;width:30px;height:3px;border-radius:2px;background:var(--coral);transform:rotate(-45deg)}
@@ -242,7 +243,8 @@ footer strong{font-family:"DM Serif Display",serif;font-weight:400;font-size:28p
 .intro-sun{position:absolute;left:50%;bottom:-18vmin;width:60vmin;height:60vmin;margin-left:-30vmin;border-radius:50%;background:radial-gradient(circle,#ffe3a3 0,#ffb36b 40%,rgba(255,179,107,0) 70%);animation:pulse 6s ease-in-out infinite alternate}
 .intro-inner{position:relative;z-index:2;max-width:560px}
 .intro-kicker{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:14px;font-weight:600;margin:0 0 18px;animation:rise 1s .2s both}
-.intro-title{font:400 clamp(40px,9vw,80px)/1.05 "DM Serif Display",Georgia,serif;text-wrap:balance;margin:0 0 18px;color:var(--cream);text-shadow:0 2px 24px rgba(60,10,40,.5);animation:rise 1.1s .4s both}
+.intro-title{font:400 clamp(44px,10vw,84px)/1.05 "DM Serif Display",Georgia,serif;margin:0 0 18px;color:var(--cream);text-shadow:0 2px 24px rgba(60,10,40,.5);animation:rise 1.1s .4s both}
+.intro-title em{font-style:italic;color:var(--gold)}
 .intro-sub{font-size:clamp(17px,2.4vw,20px);color:var(--cream);margin:0 0 30px;animation:rise 1s .7s both}
 .intro-btn{min-height:56px;padding:0 34px;font-size:18px;animation:rise 1s .9s both,introGlow 2.2s 2s ease-in-out infinite}
 .intro-btn:disabled{opacity:.65;cursor:progress;animation:rise 1s .9s both}
