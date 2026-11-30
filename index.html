@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Dad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;600&family=Caveat:wght@600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero" id="top">
+<svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1238"/><stop offset=".42" stop-color="#a8323a"/><stop offset=".72" stop-color="#ef7d3c"/><stop offset="1" stop-color="#ffc26e"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffe3a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></radialGradient>
+<radialGradient id="lamp"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient>
+<path id="bird" d="M0 0q9-9 18 0q9-9 18 0" fill="none" stroke="#4a1238" stroke-width="3" stroke-linecap="round"/>
+</defs>
+<rect width="1200" height="700" fill="url(#sky)"/>
+<circle class="glow" cx="800" cy="470" r="320" fill="url(#glow)"/>
+<circle class="sun" cx="800" cy="470" r="128" fill="#ffd88a"/>
+<g fill="#ff9e6e" opacity=".35"><ellipse cx="1000" cy="300" rx="160" ry="10"/><ellipse cx="560" cy="380" rx="200" ry="8"/><ellipse cx="1080" cy="420" rx="120" ry="7"/></g>
+<use class="bird" href="#bird" x="980" y="150"/><use class="bird" href="#bird" x="1040" y="185" transform="scale(1)"/><use class="bird" href="#bird" x="940" y="200"/>
+<path d="M0 560C150 520 300 545 450 530C620 512 760 548 900 528C1030 510 1120 530 1200 520V700H0Z" fill="#b8455a" opacity=".6"/>
+<path d="M0 600C180 575 360 600 520 585C700 570 860 600 1020 580C1100 572 1160 585 1200 580V700H0Z" fill="#7d2547"/>
+<g id="tree"></g>
+<g id="lights"></g>
+<path d="M0 640C200 612 400 632 600 626C800 620 1000 642 1200 616V700H0Z" fill="#2b0f26"/>
+<g id="grass" stroke="#2b0f26" stroke-width="3" stroke-linecap="round"></g>
+</svg>
+<nav aria-label="Main">
+<a class="logo" href="#top">For Dad</a>
+<ul><li><a href="#letter">Letter</a></li><li><a href="#lessons">Lessons</a></li><li><a href="#memories">Memories</a></li><li><a href="#wishes">Wishes</a></li><li><a href="#cake">Cake</a></li><li><a href="#surprise">Surprise</a></li></ul>
+</nav>
+<div class="hero-text">
+<h1><span>Happy</span><span>Birthday,</span><span>Dad</span></h1>
+<p>To the man who gave us roots, and taught us to reach for the sky.</p>
+<div class="actions"><a class="btn" href="#letter">Read our letter</a><a class="btn ghost" href="#cake">Blow out the candles</a></div>
+</div>
+</header>
+
+<section class="band letter-band" id="letter">
+<div class="wrap">
+<div class="head"><h2>A letter for you</h2></div>
+<div class="env-stage" id="envStage">
+<button class="envelope" id="envelope" type="button" aria-expanded="false" aria-label="Open the letter">
+<span class="env-back"></span>
+<span class="env-letter"></span>
+<span class="env-front"></span>
+<span class="env-flap"></span>
+<span class="env-to">For Dad</span>
+<span class="seal" aria-hidden="true">&#9829;</span>
+</button>
+<p class="env-hint" id="envHint">A letter is waiting for you. Tap the seal to open it.</p>
+<article class="paper" id="paper" tabindex="-1" hidden>
+<p class="dear">Dear Dad,</p>
+<div class="cols">
+<p>Happy birthday! Today is all about you, the man who has carried our family with quiet strength for so many years.</p>
+<p>You taught us that love is not only something you say. It is waking up early, working hard, showing up every single time, and still finding the energy to make us laugh at the end of a long day.</p>
+<p>Like the baobab, you stand firm through every season. Your roots hold us, your branches shelter us, and your example shows us how to grow.</p>
+<p>Thank you for your patience when we were stubborn, your advice when we were lost, and your pride in every small step we took. Everything good in us carries a little bit of you.</p>
+<p>We hope this new year of your life brings you good health, deep peace and many more reasons to smile. You deserve all of it, and so much more.</p>
+<p>We love you, today and always.</p>
+<p class="sign">With all our love,<br>your children</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="band lessons" id="lessons">
+<div class="wrap">
+<div class="head"><div><h2>What you taught us</h2><p class="lead">Lessons we carry every day, even when we pretend we weren't listening.</p></div></div>
+<div class="grid" id="lessonGrid"></div>
+</div>
+</section>
+
+<section class="band memories" id="memories">
+<div class="wrap">
+<div class="railbar">
+<div><h2>Moments we treasure</h2></div>
+<div class="arrows"><button id="prev" aria-label="Previous memory">&#8592;</button><button id="next" aria-label="Next memory">&#8594;</button></div>
+</div>
+<div class="rail" id="rail" tabindex="0" aria-label="Photo memories"></div>
+</div>
+</section>
+
+<section class="band wishes" id="wishes">
+<div class="wrap">
+<div class="head"><h2>Birthday wishes</h2></div>
+<div class="wgrid" id="wishGrid"></div>
+</div>
+</section>
+
+
+
+<section class="band cake-band" id="cake">
+<div class="wrap cake-wrap">
+<svg class="cake" id="cakeSvg" viewBox="0 0 400 380" role="img" aria-label="Birthday cake with candles">
+<ellipse cx="200" cy="350" rx="185" ry="22" fill="#1d0919" opacity=".6"/>
+<ellipse cx="200" cy="338" rx="178" ry="24" fill="#f3dccb"/><ellipse cx="200" cy="332" rx="178" ry="22" fill="#fff4e4"/>
+<rect x="50" y="230" width="300" height="100" rx="14" fill="#ff7a59"/>
+<rect x="200" y="230" width="150" height="100" rx="14" fill="#e85f44"/>
+<rect x="50" y="282" width="300" height="12" fill="#f6b93b"/>
+<path d="M50 244c0-10 8-16 18-16h264c10 0 18 6 18 16v4c-10 0-12 16-22 16s-12-14-22-14-12 22-24 22-12-18-24-18-12 12-24 12-12-20-24-20-12 14-24 14-12-10-24-10-12 18-24 18-12-16-24-16-12 10-24 10-12-14-20-14z" fill="#fff4e4"/>
+<rect x="95" y="150" width="210" height="84" rx="12" fill="#ffb3a0"/>
+<rect x="200" y="150" width="105" height="84" rx="12" fill="#f59a86"/>
+<path d="M95 162c0-8 6-12 14-12h182c8 0 14 4 14 12v4c-8 0-10 12-18 12s-10-10-18-10-10 16-20 16-10-14-20-14-10 10-20 10-10-14-20-14-10 12-20 12-10-10-20-10-10 12-18 12-10-10-16-10z" fill="#fff4e4"/>
+<g id="candles"></g>
+</svg>
+<div>
+<h2>Make a wish, Dad</h2>
+<p class="lead">Tap each candle to blow it out, or blow them all at once.</p>
+<p class="msg" id="msg" aria-live="polite">5 candles are still burning.</p>
+<div class="actions"><button class="btn" id="blowAll">Blow them all out</button><button class="btn ghost" id="relight">Light them again</button></div>
+</div>
+</div>
+</section>
+
+<section class="band surprise" id="surprise">
+<div class="wrap">
+<div class="head"><h2>A gift for you, Dad</h2></div>
+<div class="gift-stage" id="giftStage">
+<button class="gift" id="gift" type="button" aria-expanded="false" aria-label="Open your surprise">
+<span class="rays"></span>
+<span class="g-lid"><i class="bowl"></i><i class="bowr"></i><i class="knot"></i></span>
+<span class="g-box"></span>
+</button>
+<p class="env-hint" id="giftHint">A surprise is waiting for you. Tap the gift to open it.</p>
+<div class="verse" id="verse" hidden>
+<p class="ref">Surah Al-Isra, 17:23-24</p>
+<p class="ar" lang="ar" dir="rtl">وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا ۚ إِمَّا يَبْلُغَنَّ عِندَكَ الْكِبَرَ أَحَدُهُمَا أَوْ كِلَاهُمَا فَلَا تَقُل لَّهُمَا أُفٍّ وَلَا تَنْهَرْهُمَا وَقُل لَّهُمَا قَوْلًا كَرِيمًا ۝ وَاخْفِضْ لَهُمَا جَنَاحَ الذُّلِّ مِنَ الرَّحْمَةِ وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</p>
+<p class="en">Your Lord has decreed that you worship none but Him, and that you be good to your parents. If one or both of them reach old age with you, never say a word of impatience to them, and do not scold them, but speak to them with kind and noble words. Lower to them the wing of humility out of mercy, and say: “My Lord, have mercy on them, as they raised me when I was small.”</p>
+<div class="player" aria-label="Recitation progress"><div class="track"><b id="trackFill"></b></div><span id="trackTime">0:00</span></div>
+<div class="actions"><button class="btn" id="audioBtn" type="button">Pause</button></div>
+<p class="note" id="audioNote" aria-live="polite"></p>
+<div class="after-hint" id="afterHint"><p>&#10022; The recitation is not the end. When it finishes, a special message from your family will appear just below. &#10022;</p><span class="chev" aria-hidden="true">&#8595;</span></div>
+</div>
+<audio id="recit" preload="auto"></audio>
+<div class="duas" id="duas" hidden>
+<p class="spark" aria-hidden="true">&#10022; &#10022; &#10022;</p>
+<h3>Our prayers for you, Dad</h3>
+<p class="duas-sub">Now that the recitation has ended, we raise our hands for you. Take your time with each prayer, then tap Next.</p>
+<div class="dua-stage" id="duaStage">
+<ol class="dua-grid">
+<li class="dua" style="--i:0"><span class="n">1</span><p>May Allah grant you a long life, full of barakah.</p></li>
+<li class="dua" style="--i:1"><span class="n">2</span><p>May Allah bless you with strong, lasting health, and keep every illness far from you.</p></li>
+<li class="dua" style="--i:2"><span class="n">3</span><p>May Allah fill your heart with peace and calm.</p></li>
+<li class="dua" style="--i:3"><span class="n">4</span><p>May Allah make you among the people of Paradise.</p></li>
+<li class="dua" style="--i:4"><span class="n">5</span><p>May Allah raise you to the highest rank of Paradise, Jannat al-Firdaws.</p></li>
+<li class="dua" style="--i:5"><span class="n">6</span><p>May Allah shower you with His mercy, in this world and in the hereafter.</p></li>
+<li class="dua" style="--i:6"><span class="n">7</span><p>May Allah grant you a good ending, and let your last words be the declaration of faith.</p></li>
+<li class="dua" style="--i:7"><span class="n">8</span><p>May Allah forgive all your sins, the hidden and the apparent.</p></li>
+<li class="dua" style="--i:8"><span class="n">9</span><p>May Allah grant you everything your heart desires.</p></li>
+<li class="dua" style="--i:9"><span class="n">10</span><p>May Allah fill your days with happiness and joy.</p></li>
+<li class="dua" style="--i:10"><span class="n">11</span><p>May Allah make your faith grow stronger, day after day.</p></li>
+<li class="dua" style="--i:11"><span class="n">12</span><p>May Allah accept your prayers, your fasting and all your good deeds.</p></li>
+<li class="dua" style="--i:12"><span class="n">13</span><p>May Allah protect you from every hardship, and make every matter easy for you.</p></li>
+<li class="dua" style="--i:13"><span class="n">14</span><p>May Allah keep our family united in this life, and reunite us all with you in Paradise.</p></li>
+<li class="dua" style="--i:14"><span class="n">15</span><p>May Allah make us the children you are proud of, a comfort to your eyes and a continuing charity for you.</p></li>
+</ol>
+</div>
+<div class="dua-nav" id="duaNav">
+<button class="btn ghost" id="duaPrev" type="button">Back</button>
+<div class="dua-prog"><span id="duaCount" aria-live="polite">1 / 15</span><i><b id="duaBar"></b></i></div>
+<button class="btn" id="duaNext" type="button">Next</button>
+</div>
+<div class="dua-finale" id="duaFinale" hidden>
+<p class="amin" lang="ar" aria-label="Amin">آمين</p>
+<p class="amin-en">Ameen, ya Rabb al-alameen.</p>
+<p class="duas-sign">With all our love, your children and your whole family.</p>
+<button class="btn ghost" id="duaAgain" type="button">Read the prayers again</button>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<footer>
+<span class="heart" aria-hidden="true">&#9829;</span>
+<strong>We love you, Dad.</strong>
+Made with love by your family, November 2026.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
