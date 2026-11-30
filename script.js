@@ -51,7 +51,7 @@ $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('c
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 
 /* wishes */
-const wishes=[['Happy birthday to the best dad in the world. Everything I know about courage, I learned by watching you.','Your daughters','#ffd3c2'],['Thank you for every sacrifice you made so we could dream bigger. Enjoy your day, you have earned it.','Your sons','#f6b93b'],['Another year by your side, and I would choose you all over again. Happy birthday, my love.','Your wife','#ff9f80'],['Happy birthday from all of us! You are the heart of our family, and we are so grateful to have you. We love you more than words can say.','Your whole family','#fff1c9']];
+const wishes=[['Happy birthday to the best dad in the world. Everything we know about courage, we learned by watching you.','Your daughters','#ffd3c2'],['Thank you for every sacrifice you made so we could dream bigger. Enjoy your day, you have earned it.','Your sons','#f6b93b'],['Another year by your side, and I would choose you all over again. Happy birthday, my love.','Your wife','#ff9f80'],['Happy birthday from all of us! You are the heart of our family, and we are so grateful to have you. We love you more than words can say.','Your whole family','#fff1c9']];
 $('#wishGrid').innerHTML=wishes.map(([p,n,c])=>`<blockquote class="wish" style="--c:${c};margin:0"><p>${p}</p><span>${n}</span></blockquote>`).join('');
 
 /* cake */
